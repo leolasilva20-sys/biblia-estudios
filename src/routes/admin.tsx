@@ -4,13 +4,14 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import {
   Shield, Users, FileQuestion, LifeBuoy, LogOut, CheckCircle2,
-  ArrowLeft, MessageSquare, BookOpen, Newspaper,
+  ArrowLeft, MessageSquare, BookOpen, Newspaper, Activity,
 } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/lib/supabase";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { AdminNews } from "@/components/admin-news";
+import { AdminMonitors } from "@/components/admin-monitors";
 
 export const Route = createFileRoute("/admin")({
   staticData: { sitemap: false },
@@ -25,7 +26,7 @@ export const Route = createFileRoute("/admin")({
   component: AdminPanel,
 });
 
-type TabKey = "overview" | "usuarios" | "respostas" | "suporte" | "noticias";
+type TabKey = "overview" | "monitores" | "usuarios" | "respostas" | "suporte" | "noticias";
 
 function AdminPanel() {
   const { user, profile, loading, signOut } = useAuth();
@@ -64,6 +65,7 @@ function AdminPanel() {
 
   const allTabs = [
     { k: "overview" as TabKey, label: "Resumo", icon: BookOpen },
+    { k: "monitores" as TabKey, label: "Monitores", icon: Activity },
     { k: "usuarios" as TabKey, label: "Usuários", icon: Users },
     { k: "respostas" as TabKey, label: "Respostas", icon: FileQuestion },
     { k: "suporte" as TabKey, label: "Suporte", icon: LifeBuoy },
@@ -119,6 +121,7 @@ function AdminPanel() {
               <StatCard icon={LifeBuoy} label="Suporte pendente" value={stats?.suporte ?? 0} />
             </div>
           )}
+          {tab === "monitores" && isFullAdmin && <AdminMonitors />}
           {tab === "usuarios" && isFullAdmin && <UsuariosList />}
           {tab === "respostas" && <RespostasList readOnly={!isFullAdmin} />}
           {tab === "suporte" && isFullAdmin && <SuporteList />}

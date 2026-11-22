@@ -1,5 +1,9 @@
 # Tarefas
 
+- [ ] Criar Monitores no admin com resumo e histórico individual das últimas 24 horas
+- [ ] Adicionar criação e ordenação de playlists e vídeos em Cursos
+- [ ] Preparar roteiro do banco e validar telas; aplicação no banco externo depende do dono
+
 - [ ] Conectar e verificar Google Search Console (aguarda conta autorizada, se indisponível)
 - [x] Criar sitemap somente com páginas públicas e robots.txt
 - [x] Revisar SEO e corrigir metadados da landing sem mudar visual (validação publicada pendente)

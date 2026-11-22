@@ -17,6 +17,7 @@ import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as DocumentacaoRouteImport } from './routes/documentacao'
 import { Route as LivrosRouteImport } from './routes/livros'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as MonitoresRouteImport } from './routes/monitores'
 import { Route as PerfilRouteImport } from './routes/perfil'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
@@ -70,6 +71,11 @@ const LivrosRoute = LivrosRouteImport.update({
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MonitoresRoute = MonitoresRouteImport.update({
+  id: '/monitores',
+  path: '/monitores',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PerfilRoute = PerfilRouteImport.update({
@@ -152,6 +158,7 @@ export interface FileRoutesByFullPath {
   '/documentacao': typeof DocumentacaoRoute
   '/livros': typeof LivrosRouteWithChildren
   '/login': typeof LoginRoute
+  '/monitores': typeof MonitoresRoute
   '/perfil': typeof PerfilRoute
   '/privacidade': typeof PrivacidadeRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -175,6 +182,7 @@ export interface FileRoutesByTo {
   '/dashboard': typeof DashboardRoute
   '/documentacao': typeof DocumentacaoRoute
   '/login': typeof LoginRoute
+  '/monitores': typeof MonitoresRoute
   '/perfil': typeof PerfilRoute
   '/privacidade': typeof PrivacidadeRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -200,6 +208,7 @@ export interface FileRoutesById {
   '/documentacao': typeof DocumentacaoRoute
   '/livros': typeof LivrosRouteWithChildren
   '/login': typeof LoginRoute
+  '/monitores': typeof MonitoresRoute
   '/perfil': typeof PerfilRoute
   '/privacidade': typeof PrivacidadeRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -226,6 +235,7 @@ export interface FileRouteTypes {
     | '/documentacao'
     | '/livros'
     | '/login'
+    | '/monitores'
     | '/perfil'
     | '/privacidade'
     | '/reset-password'
@@ -249,6 +259,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/documentacao'
     | '/login'
+    | '/monitores'
     | '/perfil'
     | '/privacidade'
     | '/reset-password'
@@ -273,6 +284,7 @@ export interface FileRouteTypes {
     | '/documentacao'
     | '/livros'
     | '/login'
+    | '/monitores'
     | '/perfil'
     | '/privacidade'
     | '/reset-password'
@@ -298,6 +310,7 @@ export interface RootRouteChildren {
   DocumentacaoRoute: typeof DocumentacaoRoute
   LivrosRoute: typeof LivrosRouteWithChildren
   LoginRoute: typeof LoginRoute
+  MonitoresRoute: typeof MonitoresRoute
   PerfilRoute: typeof PerfilRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
@@ -368,6 +381,13 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/monitores': {
+      id: '/monitores'
+      path: '/monitores'
+      fullPath: '/monitores'
+      preLoaderRoute: typeof MonitoresRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/perfil': {
@@ -493,6 +513,7 @@ const rootRouteChildren: RootRouteChildren = {
   DocumentacaoRoute: DocumentacaoRoute,
   LivrosRoute: LivrosRouteWithChildren,
   LoginRoute: LoginRoute,
+  MonitoresRoute: MonitoresRoute,
   PerfilRoute: PerfilRoute,
   PrivacidadeRoute: PrivacidadeRoute,
   ResetPasswordRoute: ResetPasswordRoute,

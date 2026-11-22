@@ -11,6 +11,7 @@ import {
   GraduationCap,
   LogOut,
   ChevronRight,
+  Activity,
 } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
@@ -42,6 +43,7 @@ export function AppSidebar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const isAdmin = !!profile?.nivel_admin && profile.nivel_admin !== "nenhum";
+  const isFullAdmin = profile?.nivel_admin === "admin";
   const initial = (profile?.full_name ?? user?.email ?? "?").trim().charAt(0).toUpperCase();
 
   const handleLogout = async () => {
@@ -100,6 +102,7 @@ export function AppSidebar() {
           <div>
             <p className="mb-2 px-3 text-[10px] font-medium uppercase tracking-[0.2em] text-muted-foreground">Gestão</p>
             <NavLink to="/admin" label="Painel Admin" icon={Shield} />
+            {isFullAdmin && <NavLink to="/monitores" label="Monitores" icon={Activity} />}
           </div>
         )}
       </nav>
