@@ -72,6 +72,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "google-site-verification", content: "3HKLtBSQPAEVG5k-0i0BU-he-7lFR-fly7ITlEPBggM" },
       { title: "Bíblia Estúdios — Estudo bíblico em profundidade" },
       { name: "description", content: "Plataforma educacional cristã com apostilas em múltiplos níveis para entender a Bíblia em profundidade." },
       { property: "og:title", content: "Bíblia Estúdios" },
