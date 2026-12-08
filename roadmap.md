@@ -1,5 +1,7 @@
 # Tarefas
 
+- [x] Corrigir avisos de SEO aprovados: sitemap e robots confirmados no site publicado; ícone adicionado e validado na prévia (precisa publicar)
+
 - [x] Criar Monitores no admin com resumo e histórico individual das últimas 24 horas
 - [x] Adicionar criação e ordenação de playlists e vídeos em Cursos
 - [x] Validar Monitores, criação de playlist e ordenação com dados simulados e 19 testes

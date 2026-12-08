@@ -1,5 +1,7 @@
 # Architecture
 
+- Declare shared favicon links in the root head and serve their files from public so all routes share the same site identity.
+
 - Generate the public static sitemap from required route-level staticData.sitemap decisions; exclude authenticated areas and regenerate public/sitemap.xml when public routes change, because server request inventories can omit page options.
 
 - Books use the existing access hook and browser Supabase client; mount suspense queries only after access is ready, matching the existing external backend without changing its schema.
