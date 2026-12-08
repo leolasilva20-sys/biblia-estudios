@@ -1,13 +1,15 @@
 # Tarefas
 
-- [ ] Criar Monitores no admin com resumo e histórico individual das últimas 24 horas
-- [ ] Adicionar criação e ordenação de playlists e vídeos em Cursos
-- [ ] Preparar roteiro do banco e validar telas; aplicação no banco externo depende do dono
+- [x] Criar Monitores no admin com resumo e histórico individual das últimas 24 horas
+- [x] Adicionar criação e ordenação de playlists e vídeos em Cursos
+- [x] Validar Monitores, criação de playlist e ordenação com dados simulados e 19 testes
+- [ ] Aplicar database/monitores-e-playlists.sql: bloqueado pelo certificado SSL 526 do banco externo; dono precisa verificar o projeto e rodar o roteiro
 
-- [ ] Conectar e verificar Google Search Console (aguarda conta autorizada, se indisponível)
+- [x] Conectar e verificar Google Search Console
 - [x] Criar sitemap somente com páginas públicas e robots.txt
-- [x] Revisar SEO e corrigir metadados da landing sem mudar visual (validação publicada pendente)
-- [ ] Publicar alterações e enviar sitemap: aguarda créditos e autorização Google
+- [x] Revisar SEO e corrigir metadados da landing sem mudar visual
+- [x] Publicar alterações, confirmar a tag de verificação e enviar o sitemap
+- [ ] Indexação da página inicial: Google informa "URL desconhecida"; pedido de indexação manual depende do dono no Search Console
 - [x] Pesquisar três palavras-chave com Semrush e explicar visitantes na resposta
 
 - [x] Remover página Premium (site todo grátis)
