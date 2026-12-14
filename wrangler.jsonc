@@ -3,5 +3,7 @@
   "name": "biblia-estudios",
   "compatibility_date": "2026-07-01",
   "compatibility_flags": ["nodejs_compat"],
+  "keep_vars": true,
+  "observability": { "enabled": true },
   "main": "@tanstack/react-start/server-entry"
 }

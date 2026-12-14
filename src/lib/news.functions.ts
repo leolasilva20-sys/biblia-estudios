@@ -24,20 +24,20 @@ export const melhorarNoticia = createServerFn({ method: "POST" })
   )
   .handler(async ({ data }) => {
     await assertAdmin(data.token);
-    const apiKey = process.env["LOVABLE_API_KEY"];
-    if (!apiKey) return { ok: false as const, erro: "IA indisponível" };
+    const { getChatAi, chatCompletion } = await import("@/lib/ai.server");
+    const ai = getChatAi();
+    if (!ai) return { ok: false as const, erro: "IA indisponível" };
     const linksTxt = data.links.map((l) => `- ${l.titulo || l.url}: ${l.url}`).join("\n");
-    const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
-      body: JSON.stringify({
-        model: "google/gemini-3-flash-preview",
-        messages: [
-          { role: "system", content: "Você é redator do boletim 'Bíblia Estúdios Notícias', uma plataforma cristã de estudos bíblicos. Reescreva a notícia em português brasileiro, tom acolhedor, profissional e inspirador. Integre os links naturalmente no texto no formato markdown [texto](url). Responda SOMENTE com o corpo do e-mail, sem assunto, parágrafos curtos, finalize com uma saudação da equipe Bíblia Estúdios." },
-          { role: "user", content: `Assunto: ${data.assunto}\n\nNotícia:\n${data.texto}\n\nLinks para incluir:\n${linksTxt || "(nenhum)"}` },
-        ],
-      }),
-    });
+    const r = await chatCompletion(ai, [
+      { role: "system", content: "Você é redator do boletim 'Bíblia Estúdios Notícias', uma plataforma cristã de estudos bíblicos. Reescreva a notícia em português brasileiro, tom acolhedor, profissional e inspirador. Integre os links naturalmente no texto no formato markdown [texto](url). Responda SOMENTE com o corpo do e-mail, sem assunto, parágrafos curtos, finalize com uma saudação da equipe Bíblia Estúdios." },
+      { role: "user", content: `Assunto: ${data.assunto}\n\nNotícia:\n${data.texto}\n\nLinks para incluir:\n${linksTxt || "(nenhum)"}` },
+    ]);
+    if (!r.ok) {
+      console.error("AI error", r.status, r.detail);
+      return { ok: false as const, erro: r.status === 429 ? "Muitas solicitações, tente em instantes." : r.status === 402 ? "Créditos de IA esgotados." : "Falha na IA" };
+    }
+    return { ok: true as const, texto: r.text || data.texto };
+  });
     if (!res.ok) {
       console.error("AI error", res.status, await res.text());
       return { ok: false as const, erro: res.status === 429 ? "Muitas solicitações, tente em instantes." : res.status === 402 ? "Créditos de IA esgotados." : "Falha na IA" };

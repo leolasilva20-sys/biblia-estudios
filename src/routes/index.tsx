@@ -1,4 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { SITE_URL } from "@/lib/site";
 import { useEffect } from "react";
 import { BookOpen, Scroll, GraduationCap, Sparkles, Headphones } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -15,19 +16,19 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Bíblia Estúdios — Estudo bíblico em profundidade" },
       { property: "og:description", content: "Estude a Bíblia em profundidade com apostilas, contexto original e hebraico, cursos, livros e áudio dramas no Bíblia Estúdios." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://biblia-estudios.lovable.app/" },
+      { property: "og:url", content: `${SITE_URL}/` },
       { property: "og:site_name", content: "Bíblia Estúdios" },
       { property: "og:locale", content: "pt_BR" },
       { name: "twitter:card", content: "summary" },
     ],
-    links: [{ rel: "canonical", href: "https://biblia-estudios.lovable.app/" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/` }],
     scripts: [{
       type: "application/ld+json",
       children: JSON.stringify({
         "@context": "https://schema.org",
         "@type": "WebSite",
         name: "Bíblia Estúdios",
-        url: "https://biblia-estudios.lovable.app/",
+        url: `${SITE_URL}/`,
         inLanguage: "pt-BR",
         description: "Plataforma cristã gratuita para estudo bíblico em profundidade com apostilas, cursos, livros e áudio dramas.",
       }),

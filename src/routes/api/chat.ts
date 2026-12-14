@@ -36,8 +36,9 @@ export const Route = createFileRoute("/api/chat")({
             return Response.json({ error: "Não autenticado" }, { status: 401 });
           }
 
-          const lovableKey = process.env.LOVABLE_API_KEY;
-          if (!lovableKey) {
+          const { getChatAi } = await import("@/lib/ai.server");
+          const ai = getChatAi();
+          if (!ai) {
             return Response.json({ error: "IA interna não configurada" }, { status: 500 });
           }
 
@@ -86,10 +87,14 @@ export const Route = createFileRoute("/api/chat")({
             .eq("id", userData.user.id)
             .maybeSingle();
 
-          const { createLovableAiGatewayProvider } = await import("@/lib/ai-gateway.server");
-          const gateway = createLovableAiGatewayProvider(lovableKey);
+          const { createOpenAICompatible } = await import("@ai-sdk/openai-compatible");
+          const provider = createOpenAICompatible({
+            name: ai.provider === "gemini" ? "gemini" : "lovable-ai-gateway",
+            baseURL: ai.baseURL,
+            headers: ai.headers,
+          });
           const { text } = await generateText({
-            model: gateway("google/gemini-3-flash-preview"),
+            model: provider(ai.model),
             system:
               SYSTEM_PROMPT +
               `\n\nContexto do usuário: nome=${profile?.full_name ?? "não informado"}; perfil=${profile?.nivel_admin ?? "aluno"}; acesso_liberado=${profile?.acesso_liberado ? "sim" : "não"}.`,
@@ -107,7 +112,7 @@ export const Route = createFileRoute("/api/chat")({
             conversation_id: body.conversationId,
             role: "assistant",
             content: reply,
-            model_used: "lovable-ai/gemini-3-flash-preview",
+            model_used: `${ai.provider}/${ai.model}`,
           });
 
           if (escalated) {
@@ -118,7 +123,7 @@ export const Route = createFileRoute("/api/chat")({
               .eq("user_id", userData.user.id);
           }
 
-          return Response.json({ reply, escalated, model: "Lovable AI" });
+          return Response.json({ reply, escalated, model: ai.provider === "gemini" ? "Gemini" : "Lovable AI" });
         } catch (error) {
           console.error("[support-chat] error", error);
           const message = error instanceof Error ? error.message : "Erro inesperado";

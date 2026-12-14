@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { SITE_URL } from "@/lib/site";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
@@ -11,12 +12,12 @@ import { melhorarNoticia } from "@/lib/news.functions";
 import { buildGmailComposeUrl, buildMailtoUrl } from "@/lib/email-compose";
 
 const PAGINAS = [
-  { titulo: "Página inicial", url: "https://biblia-estudios.lovable.app/" },
-  { titulo: "Apostilas", url: "https://biblia-estudios.lovable.app/dashboard" },
-  { titulo: "Áudio Dramas", url: "https://biblia-estudios.lovable.app/audio-dramas" },
-  { titulo: "Cursos", url: "https://biblia-estudios.lovable.app/cursos" },
-  { titulo: "Meus cadernos", url: "https://biblia-estudios.lovable.app/cadernos" },
-  { titulo: "Suporte", url: "https://biblia-estudios.lovable.app/suporte" },
+  { titulo: "Página inicial", url: `${SITE_URL}/` },
+  { titulo: "Apostilas", url: `${SITE_URL}/dashboard` },
+  { titulo: "Áudio Dramas", url: `${SITE_URL}/audio-dramas` },
+  { titulo: "Cursos", url: `${SITE_URL}/cursos` },
+  { titulo: "Meus cadernos", url: `${SITE_URL}/cadernos` },
+  { titulo: "Suporte", url: `${SITE_URL}/suporte` },
 ];
 
 export function AdminNews() {

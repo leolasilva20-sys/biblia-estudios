@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { toast } from "sonner";
 import { Send, Bot, User as UserIcon, AlertTriangle, Sparkles, Mail } from "lucide-react";
-import { sendSupportEmail } from "@/lib/support.functions";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/lib/supabase";
@@ -66,9 +65,10 @@ function Suporte() {
     }
     setMailSending(true);
     try {
-      await sendSupportEmail({
-        data: { nome: mailNome.trim(), email: mailEmail.trim(), mensagem: mailMsg.trim() },
+      const { error } = await supabase.functions.invoke("send-support-email", {
+        body: { nome: mailNome.trim(), email: mailEmail.trim(), mensagem: mailMsg.trim() },
       });
+      if (error) throw error;
       setMailSent(true);
       setMailMsg("");
       toast.success("Mensagem enviada! Responderemos por email.");
