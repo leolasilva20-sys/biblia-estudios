@@ -3,3 +3,6 @@ verify_jwt = false
 
 [functions.send-support-email]
 verify_jwt = true
+
+[functions.biblia-ai]
+verify_jwt = true

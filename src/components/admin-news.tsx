@@ -1,14 +1,12 @@
 import { useMemo, useState } from "react";
 import { SITE_URL } from "@/lib/site";
 import { useQuery } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { Sparkles, Mail, Link2, X, Newspaper, Copy, ExternalLink, ShieldCheck } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { melhorarNoticia } from "@/lib/news.functions";
 import { buildGmailComposeUrl, buildMailtoUrl } from "@/lib/email-compose";
 
 const PAGINAS = [
@@ -21,7 +19,6 @@ const PAGINAS = [
 ];
 
 export function AdminNews() {
-  const melhorar = useServerFn(melhorarNoticia);
   const [sel, setSel] = useState<Set<string>>(new Set());
   const [busca, setBusca] = useState("");
   const [assunto, setAssunto] = useState("");
@@ -52,7 +49,6 @@ export function AdminNews() {
   );
   const todos = pessoas.length > 0 && sel.size === pessoas.length;
 
-  const token = async () => (await supabase.auth.getSession()).data.session?.access_token ?? "";
 
   const toggle = (e: string) => {
     const n = new Set(sel);
@@ -70,7 +66,10 @@ export function AdminNews() {
     if (!texto.trim()) return toast.error("Escreva a notícia primeiro");
     setMelhorando(true);
     try {
-      const r = await melhorar({ data: { token: await token(), assunto, texto, links } });
+      const { data: r, error } = await supabase.functions.invoke("biblia-ai", {
+        body: { acao: "melhorar-noticia", assunto, texto, links },
+      });
+      if (error || !r) throw new Error("Falha na IA");
       if (r.ok) { setTexto(r.texto); toast.success("Texto melhorado com IA"); }
       else toast.error(r.erro);
     } catch (e) { toast.error((e as Error).message); }

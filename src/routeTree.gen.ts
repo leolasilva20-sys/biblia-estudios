@@ -24,7 +24,6 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as SuporteRouteImport } from './routes/suporte'
 import { Route as TermosRouteImport } from './routes/termos'
-import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ApostilaIdRouteImport } from './routes/apostila.$id'
 import { Route as AudioDramasIndexRouteImport } from './routes/audio-dramas.index'
 import { Route as AudioDramasGenesisRouteImport } from './routes/audio-dramas.genesis'
@@ -108,11 +107,6 @@ const TermosRoute = TermosRouteImport.update({
   path: '/termos',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiChatRoute = ApiChatRouteImport.update({
-  id: '/api/chat',
-  path: '/api/chat',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApostilaIdRoute = ApostilaIdRouteImport.update({
   id: '/apostila/$id',
   path: '/apostila/$id',
@@ -165,7 +159,6 @@ export interface FileRoutesByFullPath {
   '/signup': typeof SignupRoute
   '/suporte': typeof SuporteRoute
   '/termos': typeof TermosRoute
-  '/api/chat': typeof ApiChatRoute
   '/apostila/$id': typeof ApostilaIdRoute
   '/audio-dramas/genesis': typeof AudioDramasGenesisRoute
   '/cadernos/$id': typeof CadernosIdRoute
@@ -189,7 +182,6 @@ export interface FileRoutesByTo {
   '/signup': typeof SignupRoute
   '/suporte': typeof SuporteRoute
   '/termos': typeof TermosRoute
-  '/api/chat': typeof ApiChatRoute
   '/apostila/$id': typeof ApostilaIdRoute
   '/audio-dramas/genesis': typeof AudioDramasGenesisRoute
   '/cadernos/$id': typeof CadernosIdRoute
@@ -215,7 +207,6 @@ export interface FileRoutesById {
   '/signup': typeof SignupRoute
   '/suporte': typeof SuporteRoute
   '/termos': typeof TermosRoute
-  '/api/chat': typeof ApiChatRoute
   '/apostila/$id': typeof ApostilaIdRoute
   '/audio-dramas/genesis': typeof AudioDramasGenesisRoute
   '/cadernos/$id': typeof CadernosIdRoute
@@ -242,7 +233,6 @@ export interface FileRouteTypes {
     | '/signup'
     | '/suporte'
     | '/termos'
-    | '/api/chat'
     | '/apostila/$id'
     | '/audio-dramas/genesis'
     | '/cadernos/$id'
@@ -266,7 +256,6 @@ export interface FileRouteTypes {
     | '/signup'
     | '/suporte'
     | '/termos'
-    | '/api/chat'
     | '/apostila/$id'
     | '/audio-dramas/genesis'
     | '/cadernos/$id'
@@ -291,7 +280,6 @@ export interface FileRouteTypes {
     | '/signup'
     | '/suporte'
     | '/termos'
-    | '/api/chat'
     | '/apostila/$id'
     | '/audio-dramas/genesis'
     | '/cadernos/$id'
@@ -317,7 +305,6 @@ export interface RootRouteChildren {
   SignupRoute: typeof SignupRoute
   SuporteRoute: typeof SuporteRoute
   TermosRoute: typeof TermosRoute
-  ApiChatRoute: typeof ApiChatRoute
   ApostilaIdRoute: typeof ApostilaIdRoute
   AudioDramasGenesisRoute: typeof AudioDramasGenesisRoute
   CadernosIdRoute: typeof CadernosIdRoute
@@ -432,13 +419,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermosRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/chat': {
-      id: '/api/chat'
-      path: '/api/chat'
-      fullPath: '/api/chat'
-      preLoaderRoute: typeof ApiChatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/apostila/$id': {
       id: '/apostila/$id'
       path: '/apostila/$id'
@@ -520,7 +500,6 @@ const rootRouteChildren: RootRouteChildren = {
   SignupRoute: SignupRoute,
   SuporteRoute: SuporteRoute,
   TermosRoute: TermosRoute,
-  ApiChatRoute: ApiChatRoute,
   ApostilaIdRoute: ApostilaIdRoute,
   AudioDramasGenesisRoute: AudioDramasGenesisRoute,
   CadernosIdRoute: CadernosIdRoute,

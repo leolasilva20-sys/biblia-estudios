@@ -1,5 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { gerarNarracao } from "@/lib/tts.functions";
+import { supabase } from "@/lib/supabase";
+
+type Narracao = { ok: true; audio: string } | { ok: false; erro: string };
+
+/** Pede a narração à função biblia-ai do Supabase (a chave fica lá). */
+async function gerarNarracao(texto: string): Promise<Narracao> {
+  const { data, error } = await supabase.functions.invoke("biblia-ai", {
+    body: { acao: "narracao", texto },
+  });
+  if (error || !data) return { ok: false, erro: "Não consegui gerar o áudio agora. Tente novamente." };
+  if (data.ok && typeof data.audio === "string") return { ok: true, audio: data.audio };
+  return { ok: false, erro: data.erro || "Narração indisponível no momento." };
+}
 
 /**
  * Narração por IA (texto -> áudio mp3 gerado no servidor).
@@ -81,7 +93,7 @@ export function useNarracao() {
     }
 
     setCarregando(true);
-    const resultado = await gerarNarracao({ data: { texto } });
+    const resultado = await gerarNarracao(texto);
     if (canceladoRef.current) return;
     setCarregando(false);
 

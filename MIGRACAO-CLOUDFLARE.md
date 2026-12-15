@@ -8,9 +8,10 @@ sem depender do Lovable para hospedagem. O site continua funcionando no Lovable 
 - **Suporte por email**: o formulário de `/suporte` agora chama a função do Supabase
   `send-support-email`, que lê `RESEND_API_KEY` e `ADMIN_EMAIL` dos segredos do Supabase.
   Funciona igual no Lovable e na Cloudflare.
-- **IA (chat de suporte, narração "Ouvir" e "Melhorar notícia")**: usa a chave
-  `GEMINI_API_KEY` (Google AI Studio) quando existir. Sem ela, usa a chave do Lovable,
-  que só existe quando o site roda no Lovable.
+- **IA (chat de suporte, narração "Ouvir" e "Melhorar notícia")**: tudo passa pela
+  função do Supabase `biblia-ai`, que lê `GEMINI_API_KEY` dos segredos do Supabase
+  (no chat e na notícia, usa `OPENROUTER_API_KEY` se não houver Gemini).
+  O site em si não guarda nenhuma chave secreta: a Cloudflare não precisa de segredos.
 - **Endereço do site**: links do boletim, canonical e og:url usam `VITE_SITE_URL`.
 - **wrangler.jsonc**: `keep_vars` para não apagar variáveis do painel a cada deploy,
   e logs ligados.
@@ -22,8 +23,8 @@ sem depender do Lovable para hospedagem. O site continua funcionando no Lovable 
 |---|---|---|
 | `RESEND_API_KEY` | Segredos do Supabase (Edge Functions) | Sim, para o suporte por email |
 | `ADMIN_EMAIL` | Segredos do Supabase (Edge Functions) | Sim, para o suporte por email |
-| `GEMINI_API_KEY` | Cloudflare, Worker, Variáveis e Segredos (tipo Secret) | Para IA fora do Lovable |
-| `GEMINI_CHAT_MODEL` / `GEMINI_TTS_MODEL` | Cloudflare (texto) | Não, têm padrão |
+| `GEMINI_API_KEY` | Segredos do Supabase (Edge Functions) | Sim, para chat, Ouvir e Melhorar notícia |
+| `GEMINI_CHAT_MODEL` / `GEMINI_TTS_MODEL` | Segredos do Supabase | Não, têm padrão |
 | `VITE_SITE_URL` | Cloudflare, Build, variáveis de build | Recomendado |
 
 O endereço e a chave pública (anon) do Supabase já estão no código, não precisam ser colados.

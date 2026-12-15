@@ -31,7 +31,6 @@ type ChatMessage = {
   model_used?: string | null;
 };
 
-const CHAT_URL = "/api/chat";
 
 function Suporte() {
   const { user, profile, loading } = useAuth();
@@ -139,22 +138,12 @@ function Suporte() {
     setMessages((prev) => [...prev, { id: Date.now(), role: "user", content: userMessage }]);
 
     try {
-      const { data: sessionData } = await supabase.auth.getSession();
-      const accessToken = sessionData.session?.access_token;
-
-      const res = await fetch(CHAT_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${accessToken}`,
-        },
-        body: JSON.stringify({ conversationId, message: userMessage }),
+      const { data, error } = await supabase.functions.invoke("biblia-ai", {
+        body: { acao: "chat", conversationId, message: userMessage },
       });
 
-      const data = await res.json();
-
-      if (!res.ok) {
-        toast.error(data.error || "Erro ao processar sua mensagem.");
+      if (error || !data || data.error) {
+        toast.error(data?.error || "Erro ao processar sua mensagem.");
         setSending(false);
         return;
       }
