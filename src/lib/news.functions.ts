@@ -38,10 +38,3 @@ export const melhorarNoticia = createServerFn({ method: "POST" })
     }
     return { ok: true as const, texto: r.text || data.texto };
   });
-    if (!res.ok) {
-      console.error("AI error", res.status, await res.text());
-      return { ok: false as const, erro: res.status === 429 ? "Muitas solicitações, tente em instantes." : res.status === 402 ? "Créditos de IA esgotados." : "Falha na IA" };
-    }
-    const j = (await res.json()) as { choices?: { message?: { content?: string } }[] };
-    return { ok: true as const, texto: j.choices?.[0]?.message?.content?.trim() ?? data.texto };
-  });
